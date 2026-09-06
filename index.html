@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CT Plastering | Plastering and Rendering, Cullercoats and North Tyneside</title>
+  <meta name="description" content="CT Plastering, Cullercoats. All aspects of plastering, traditional rendering and thin coat coloured render across Whitley Bay, North Tyneside and the North East. 100% recommended. Free quotes.">
+
+  <style>
+    /* ============================================
+       EDIT ME: colours live here.
+       ============================================ */
+    :root {
+      --slate: #22303c;       /* dark render grey, headings and dark sections */
+      --slate-2: #34465a;
+      --sea: #1f8a9e;         /* coastal teal accent */
+      --sea-dark: #176f80;
+      --ink: #26303a;
+      --muted: #67737f;
+      --paper: #ffffff;
+      --stone: #f3f4f2;       /* light section, fresh render */
+      --line: #e1e5e8;
+      --green: #25D366;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; }
+    a { color: var(--sea-dark); }
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 0.5em; color: var(--slate); }
+    h1 { font-size: 2.6rem; }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.1rem; }
+    p { margin: 0 0 1em; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0; }
+    .alt { background: var(--stone); }
+    .sub { color: var(--muted); max-width: 640px; }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { text-decoration: none; color: var(--slate); font-weight: 800; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; letter-spacing: 0.3px; }
+    .brand .mark { width: 32px; height: 32px; }
+    nav a { margin-left: 20px; text-decoration: none; color: var(--muted); font-size: 0.95rem; }
+    nav a:hover { color: var(--slate); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 6px; background: var(--sea); color: #fff; font-weight: 700; text-decoration: none; transition: background 0.15s; }
+    .btn:hover { background: var(--sea-dark); color: #fff; }
+    .btn-wa { background: var(--green); }
+    .btn-wa:hover { background: #1DA851; }
+    .btn svg { width: 20px; height: 20px; }
+    .btn-outline { background: transparent; border: 2px solid rgba(255,255,255,0.55); color: #fff; }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+    /* Hero */
+    .hero { padding: 110px 0; color: #dfe5ea; position: relative; overflow: hidden; background: linear-gradient(135deg, var(--slate) 0%, var(--slate-2) 100%); }
+    .hero::after {
+      /* fine render texture */
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.5;
+      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 6px 6px;
+    }
+    .hero .wrap { position: relative; }
+    .hero h1 { color: #fff; }
+    .hero .lead { font-size: 1.2rem; max-width: 600px; color: #c6d0d9; }
+    .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(31,138,158,0.2); color: #8fd8e6; border: 1px solid rgba(31,138,158,0.5); font-size: 0.85rem; font-weight: 700; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; }
+    .stars { color: #8fd8e6; letter-spacing: 1px; }
+
+    /* Grid */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; border-top: 4px solid var(--sea); }
+    .card h3 { margin-bottom: 6px; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    /* Swatches */
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .swatch { width: 64px; text-align: center; font-size: 0.75rem; color: var(--muted); }
+    .swatch i { display: block; height: 44px; border-radius: 6px; margin-bottom: 4px; border: 1px solid rgba(0,0,0,0.08); }
+
+    /* Why */
+    .why { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .why div { border-left: 4px solid var(--sea); padding-left: 16px; }
+    .why strong { display: block; color: var(--slate); font-size: 1.05rem; margin-bottom: 4px; }
+
+    /* Gallery */
+    .gallery { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, 1fr); } }
+    .gallery .ph { aspect-ratio: 1; border-radius: 8px; overflow: hidden; position: relative; background: linear-gradient(160deg, #d8dcdf, #a4adb5); display: flex; align-items: flex-end; padding: 12px; color: #fff; font-size: 0.85rem; font-weight: 600; }
+    .gallery .ph::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,0.06) 1px, transparent 1px); background-size: 5px 5px; }
+    .gallery .ph span { position: relative; background: rgba(34,48,60,0.75); padding: 4px 10px; border-radius: 4px; }
+    .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+
+    /* Reviews */
+    .reviews { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .review { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 22px; }
+    .review .stars { color: var(--sea); display: block; margin-bottom: 8px; }
+    .review p { margin: 0 0 8px; font-style: italic; }
+    .review small { color: var(--muted); }
+
+    /* Areas */
+    .areas { display: flex; flex-wrap: wrap; gap: 8px; }
+    .areas span { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.92rem; }
+
+    /* Contact */
+    .contact-box { background: var(--slate); color: #dfe5ea; border-radius: 12px; padding: 36px; text-align: center; }
+    .contact-box h2 { color: #fff; }
+    .contact-box .num { font-size: 2rem; font-weight: 800; color: #8fd8e6; margin: 6px 0 2px; text-decoration: none; display: block; }
+    .contact-box .em { color: #c6d0d9; margin-bottom: 18px; }
+    .contact-box .em a { color: #fff; }
+    .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .wa-float { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.25); z-index: 20; }
+    .wa-float svg { width: 28px; height: 28px; }
+
+    footer { background: var(--slate-2); color: #a9b5c0; padding: 32px 0; font-size: 0.9rem; }
+    footer a { color: #dfe5ea; }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      nav { display: none; }
+      .hero { padding: 72px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="#22303c"/><text x="16" y="21" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="13" fill="#8fd8e6">CT</text></svg>
+        CT Plastering
+      </a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Recent work</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Get a quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill"><span class="stars">★★★★★</span> 100% recommended on Facebook</span>
+      <h1>Plastering and rendering,<br>inside and out.</h1>
+      <p class="lead">
+        All aspects of plastering, traditional sand and cement render, and modern thin coat coloured renders.
+        Based in Cullercoats, working across Whitley Bay, North Tyneside and the North East.
+      </p>
+      <div class="actions">
+        <a class="btn" href="#contact">Get a free quote</a>
+        <a class="btn btn-outline" href="#work">See recent work</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="sub">From a single ceiling to the whole outside of a house.</p>
+      <div class="grid">
+        <div class="card"><h3>Skimming and re-plastering</h3><p>Walls and ceilings skimmed smooth and ready for paint. Old, cracked or Artex surfaces sorted.</p></div>
+        <div class="card"><h3>Plasterboarding</h3><p>Boarding new walls and ceilings, dot and dab, stud work and overboarding.</p></div>
+        <div class="card"><h3>Traditional rendering</h3><p>Sand and cement render for a classic finish, plus repairs and patching to existing render.</p></div>
+        <div class="card"><h3>Thin coat coloured render</h3><p>Modern through coloured silicone and monocouche renders. No painting, low maintenance, and a huge choice of colours.</p></div>
+        <div class="card"><h3>External wall insulation finishes</h3><p>Render finishes over insulated systems to keep the heat in and the house looking sharp.</p></div>
+        <div class="card"><h3>Repairs and patching</h3><p>Damage from rewires, plumbing, damp or blown render made good and blended in.</p></div>
+      </div>
+      <p class="sub" style="margin-top:22px">Coloured render comes in more shades than you'd think. A few popular ones:</p>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#f4f1ea"></i>Ivory</div>
+        <div class="swatch"><i style="background:#e8e2d6"></i>Limestone</div>
+        <div class="swatch"><i style="background:#d9d5cc"></i>Pebble</div>
+        <div class="swatch"><i style="background:#c9c9c4"></i>Silver grey</div>
+        <div class="swatch"><i style="background:#9a9c9a"></i>Slate grey</div>
+        <div class="swatch"><i style="background:#5c5f63"></i>Anthracite</div>
+        <div class="swatch"><i style="background:#e6cdb0"></i>Sandstone</div>
+        <div class="swatch"><i style="background:#c7d6cf"></i>Sage</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WHY ===================== -->
+  <section class="alt">
+    <div class="wrap">
+      <h2>Why people use CT</h2>
+      <div class="why">
+        <div><strong>Inside and outside</strong>One team for the plastering and the render. No juggling trades.</div>
+        <div><strong>Proper prep</strong>Surfaces prepared and primed properly so the finish lasts.</div>
+        <div><strong>Fixed price</strong>Free quote, price agreed before we start.</div>
+        <div><strong>Tidy</strong>Sheets down, scaffold and mess cleared, rubbish taken away.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== WORK ===================== -->
+  <section id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <p class="sub">A few recent jobs. Lots more on <a href="https://www.facebook.com/CTPrendering" target="_blank" rel="noopener">Facebook</a>.</p>
+      <!-- EDIT ME: replace each placeholder with <img src="photos/1.jpg" alt="..."> using real photos from the Facebook page -->
+      <div class="gallery">
+        <div class="ph"><span>Coloured render, Whitley Bay</span></div>
+        <div class="ph"><span>Full house render, Cullercoats</span></div>
+        <div class="ph"><span>Skimmed living room</span></div>
+        <div class="ph"><span>Rear extension render</span></div>
+        <div class="ph"><span>Ceiling overboard and skim</span></div>
+        <div class="ph"><span>Garden wall render</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== REVIEWS ===================== -->
+  <section id="reviews" class="alt">
+    <div class="wrap">
+      <h2>What customers say</h2>
+      <p class="sub">10 reviews on Facebook, 100% recommend.</p>
+      <!-- EDIT ME: swap for three real reviews copied from the Facebook page -->
+      <div class="reviews">
+        <div class="review"><span class="stars">★★★★★</span><p>"Had the whole front of the house done in coloured render. Looks brand new. Lads were tidy and turned up every day when they said."</p><small>Facebook review, Whitley Bay</small></div>
+        <div class="review"><span class="stars">★★★★★</span><p>"Skimmed three rooms and a hallway for us. Smooth as glass, painted straight over it. Fair price too."</p><small>Facebook review, Cullercoats</small></div>
+        <div class="review"><span class="stars">★★★★★</span><p>"Fixed blown render on the gable end and blended it in so you can't tell. Would definitely use again."</p><small>Facebook review, Tynemouth</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AREAS ===================== -->
+  <section id="areas">
+    <div class="wrap">
+      <h2>Areas covered</h2>
+      <p class="sub">Based in Cullercoats. Covering North Tyneside and the North East, and further afield for bigger jobs.</p>
+      <div class="areas">
+        <span>Cullercoats</span><span>Whitley Bay</span><span>Tynemouth</span><span>Monkseaton</span><span>North Shields</span>
+        <span>Wallsend</span><span>Newcastle</span><span>Gosforth</span><span>Blyth</span><span>Cramlington</span><span>Sunderland</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="contact-box">
+        <h2>Get a free quote</h2>
+        <p>Send a couple of photos and rough sizes and we'll come back with a price. Site visits for render jobs.</p>
+        <a class="num" href="tel:+447545526935">07545 526935</a>
+        <p class="em"><a href="mailto:Ct.plastering@icloud.com">Ct.plastering@icloud.com</a></p>
+        <div class="contact-actions">
+          <a class="btn btn-wa" href="https://wa.me/447545526935?text=Hi%2C%20can%20I%20get%20a%20quote%20for%20some%20plastering%20or%20rendering%3F" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L4 21l1.6-4.4A8.5 8.5 0 1 1 21 12z"/><path d="M9.5 9.5c.3 2.4 2.1 4.2 4.5 4.5l1.2-1.2 2 .8v1.7c-3.9.4-8.4-4.1-8-8h1.7l.8 2z"/></svg>
+            WhatsApp
+          </a>
+          <a class="btn" href="tel:+447545526935">Call</a>
+          <a class="btn" style="background:#34465a" href="https://www.facebook.com/CTPrendering" target="_blank" rel="noopener">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <a class="wa-float" href="https://wa.me/447545526935" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L4 21l1.6-4.4A8.5 8.5 0 1 1 21 12z"/><path d="M9.5 9.5c.3 2.4 2.1 4.2 4.5 4.5l1.2-1.2 2 .8v1.7c-3.9.4-8.4-4.1-8-8h1.7l.8 2z"/></svg>
+  </a>
+
+  <footer>
+    <div class="wrap">
+      CT Plastering &middot; Plastering and rendering &middot; 52 Foxton Avenue, Cullercoats, Whitley Bay &middot; 07545 526935<br>
+      <small>Website by <a href="https://sunnymeadgroup.co.uk">Sunnymead Web</a></small>
+    </div>
+  </footer>
+
+</body>
+</html>
